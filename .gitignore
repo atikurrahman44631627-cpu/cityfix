@@ -1,0 +1,7 @@
+.env
+.env.*
+/config/local.php
+/CityFix-Free-Hosting.zip
+.DS_Store
+public/uploads/*
+!public/uploads/.htaccess
