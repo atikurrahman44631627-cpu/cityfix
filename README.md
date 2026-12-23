@@ -1,142 +1,168 @@
-# CityFix
+# CityFix - Urban Issue Reporting System
 
-CityFix is a PHP and MySQL web application for reporting and following local
-urban issues. It uses a straightforward Model-View-Controller (MVC) structure
-and supports separate Citizen, Authority, and Admin accounts.
+![CityFix logo](public/images/cityfix-mark.svg)
 
-## What is included
+[![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/Database-MySQL%20%2F%20MariaDB-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-- Citizens can register, submit and edit their reports with JPG or PNG images,
-  follow report progress, vote on reviewed or resolved reports, and manage their
-  profile. Citizens can delete their own reports.
-- Authorities can review pending reports, reject them, or mark reviewed reports
-  resolved. They can edit report details and replace report photos, filter by
-  status or location, see basic statistics, and publish announcements.
-- Admins can manage users and roles, moderate reports, manage announcements,
-  and protect the last active Admin from accidental removal or deactivation.
-- A one-time, token-protected setup page creates the first Admin as a separate
-  account. It does not promote or change a Citizen account.
-- Login protections include CSRF checks, hashed passwords, role checks,
-  prepared SQL statements, escaped output, and IP/account-scoped rate limiting.
-- Citizen passwords and password changes are limited to 6-72 bytes to avoid
-  silent truncation by bcrypt on supported PHP versions. Initial Admin
-  passwords must be 12-72 bytes.
-- HTTPS deployments use secure session and remember-me cookies, HTTPS
-  redirection, HSTS, and basic security headers.
-- Issue image uploads are limited to JPG/PNG and 4 MB.
+**Live app:** [Open CityFix](https://cityfix.infinityfree.me/?i=1)
 
-Reports use the statuses **Pending**, **Reviewed**, **Resolved**, and
-**Rejected**. Authorities can move pending reports to Reviewed or Rejected and
-reviewed reports to Resolved; only Admins can reopen or otherwise override
-report statuses. Admins and Authorities can edit report details and replace
-photos. When a citizen or staff member changes report content, it returns to
-Pending and its previous votes are cleared so the updated report can be reviewed
-again. Only Admins can manage user accounts or delete any report; Citizens can
-delete their own reports. The database
-schema defines five tables: `users`, `issues`,
-`votes`, `announcements`, and `auth_rate_limits`.
+**Source code:** [GitHub repository](https://github.com/atikurrahman44631627-cpu/cityfix)
 
-## Technology and project layout
+## 📋 Overview
 
-- PHP 7.4 or newer
-- MySQL or a compatible MariaDB server
-- HTML, CSS, and JavaScript
-- PHP PDO MySQL and Fileinfo extensions
+CityFix is a PHP and MySQL web application that helps residents report and
+follow local issues. It provides separate Citizen, Authority, and Admin roles
+for reporting issues and coordinating their review.
+
+## ✨ Key Features
+
+### 👤 For Citizens
+
+- Create an account and submit reports with JPG or PNG photos.
+- Follow report status and browse public reports.
+- Vote on reviewed or resolved reports.
+- Edit or delete your own reports and manage your profile.
+
+### 🏛️ For Authorities
+
+- Review pending reports, reject them, or mark reviewed reports resolved.
+- Edit report details and replace report photos.
+- Filter reports by status or location and view basic statistics.
+- Publish and manage public announcements.
+
+### 🛡️ For Admins
+
+- Manage user accounts and roles.
+- Moderate reports and manage announcements.
+- Protect the last active Admin from accidental removal or deactivation.
+- Create the first Admin through a separate, token-protected setup page.
+
+### Report statuses
+
+Reports move through **Pending**, **Reviewed**, **Resolved**, and **Rejected**.
+Authorities can review pending reports or reject them, and mark reviewed
+reports resolved. Admins can reopen reports or otherwise override their status.
+When a report's content changes, its status returns to Pending and its previous
+votes are cleared.
+
+## 🛠️ Technology Stack
+
+- **Backend:** PHP 7.4+, PDO
+- **Database:** MySQL or compatible MariaDB
+- **Frontend:** HTML, CSS, JavaScript
+- **PHP extensions:** PDO MySQL and Fileinfo
+
+## 📁 Project Structure
 
 ```text
-Controller/     Handles requests and application rules
-Model/          Reads and writes database records
-View/           Renders pages and forms
-config/         Database configuration and safe example
-database/       Database schema
-public/         Styles, scripts, images, fonts, and uploads
-scripts/        CLI-only sample data seeder
-index.php       Application entry point and router
-helpers.php     Shared security and utility functions
+cityfix/
+├── Controller/       Request handling and application rules
+├── Model/            Database operations
+├── View/             Pages and forms
+├── config/           Database configuration and safe example
+├── database/         Database schema
+├── public/           Styles, scripts, images, fonts, and uploads
+├── scripts/          CLI-only sample data seeder
+├── .htaccess         Apache security and routing rules
+├── helpers.php       Shared utilities and security helpers
+└── index.php         Application entry point and router
 ```
 
-## Run locally with XAMPP
+## 🚀 Installation & Setup
 
-1. Copy the project to `C:\xampp\htdocs\cityfix`.
+### Requirements
+
+- PHP 7.4 or newer
+- MySQL or MariaDB
+- Apache with URL rewriting enabled
+- PDO MySQL and Fileinfo PHP extensions
+
+### Run locally with XAMPP
+
+1. Clone the repository into `C:\xampp\htdocs\cityfix`:
+
+   ```powershell
+   git clone https://github.com/atikurrahman44631627-cpu/cityfix.git C:\xampp\htdocs\cityfix
+   ```
+
 2. Start Apache and MySQL in the XAMPP Control Panel.
 3. Create a database named `cityfix` in phpMyAdmin and import
    `database/schema.sql`.
-4. Configure the database. For the default XAMPP setup, the values are
-   `127.0.0.1`, `cityfix`, `root`, and an empty password. If your settings are
-   different, set `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`, or copy
-   `config/local.example.php` to `config/local.php` and edit the local copy.
-   Never commit `config/local.php`.
-5. Add a private random value of at least 32 characters as
-   `admin_setup_token` in `config/local.php`.
-6. Visit `http://localhost/cityfix/index.php?page=setup-admin` and create the
-   first Admin with an email you control and a unique password. The initial
-   Admin password must be 12-72 bytes. Remove `admin_setup_token` from
-   the configuration after setup.
-7. Register a Citizen account through the app. Sign in as Admin and use
-   **Dashboard → Manage users** to create separate Authority accounts.
+4. For default XAMPP settings, the database values are `127.0.0.1`, `cityfix`,
+   `root`, and an empty password. If needed, copy
+   `config/local.example.php` to `config/local.php` and update the local
+   settings, or set `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`.
+   **Never commit `config/local.php`.**
+5. Set a private random `admin_setup_token` of at least 32 characters in
+   `config/local.php`.
+6. Open
+   [http://localhost/cityfix/index.php?page=setup-admin](http://localhost/cityfix/index.php?page=setup-admin)
+   and create the first Admin. Use a unique password of 12-72 bytes, then
+   remove the setup token from the configuration.
+7. Register a Citizen account through the app. The Admin can create Authority
+   accounts from **Dashboard → Manage users**.
 
-To generate a 64-character token locally with PHP, run:
+Generate a 64-character setup token locally with PHP:
 
-```text
+```powershell
 php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
 ```
 
 ### Optional sample data
 
-After creating a Citizen account, run the CLI-only seeder from the project
-folder:
+After creating a Citizen account, run this command from the project folder:
 
-```text
+```powershell
 php scripts/seed.php
 ```
 
-It creates sample reports and, when an Admin or Authority exists, a sample
-announcement. It does not create user accounts or assign roles. Do not run
-sample-data scripts against a production database.
+The seeder adds sample reports and, when an Admin or Authority exists, a sample
+announcement. It does not create accounts or assign roles. Do not run it
+against a production database.
 
-### PHP upload settings
+For photo uploads up to 4 MB, set `upload_max_filesize` to at least `4M` and
+`post_max_size` to at least `5M` in `php.ini`, then restart Apache. PHP must be
+able to write to `public/uploads`.
 
-For image uploads up to 4 MB, set `upload_max_filesize` to at least `4M` and
-`post_max_size` to at least `5M` in `php.ini`, then restart Apache. Ensure PHP
-can write to `public/uploads`.
+## 🌐 Live App and Source
 
-## Deploy to a PHP host
+- **Live app:** [https://cityfix.infinityfree.me/?i=1](https://cityfix.infinityfree.me/?i=1)
+- **GitHub source:** [atikurrahman44631627-cpu/cityfix](https://github.com/atikurrahman44631627-cpu/cityfix)
 
-CityFix requires a PHP host and MySQL-compatible database; it is not a
-traditional PHP deployment for Vercel or Netlify.
+## 🚢 Deployment
+
+CityFix needs a PHP host and a MySQL-compatible database; GitHub hosts the
+source code but does not run this PHP application.
 
 1. Create a PHP site and database with your hosting provider.
 2. Upload the application files so `index.php` is at the site's document root.
-   Keep the `.htaccess` files. Do not upload `.git`, local configuration, or
-   personal data.
-3. Import `database/schema.sql` into the selected database. When updating an
-   existing installation, the `CREATE TABLE IF NOT EXISTS` statements preserve
-   existing rows while adding any missing tables.
-4. Set the database connection values using hosting environment variables or
-   the host-only `config/local.php`. Keep that file private.
-5. Enable HTTPS and check that PHP has PDO MySQL and Fileinfo enabled and can
-   write to `public/uploads`.
-6. Set a private `admin_setup_token` in the host's `config/local.php`, then
-   visit `https://YOUR-DOMAIN/index.php?page=setup-admin` and create the first
+   Keep the `.htaccess` files and do not upload `.git`, local configuration,
+   or personal data.
+3. Import `database/schema.sql`.
+4. Configure database credentials using hosting environment variables or a
+   private `config/local.php`.
+5. Enable HTTPS. Confirm PDO MySQL and Fileinfo are enabled and PHP can write
+   to `public/uploads`.
+6. Configure a private setup token, visit
+   `https://YOUR-DOMAIN/index.php?page=setup-admin`, and create the first
    Admin. Remove the token immediately afterward.
-7. Have the Admin create Authority accounts through **Dashboard → Manage
-   users**. Public registration creates Citizen accounts only.
+7. Create Authority accounts from **Dashboard → Manage users**. Public
+   registration creates Citizen accounts only.
 
-The login limiter allows up to 10 failed attempts for each IP/account
-combination during a 15-minute window, then applies a 15-minute cooldown. Its
-fingerprints are HMACed and expired entries are pruned. Limits on free hosting
-vary; review the provider's current terms before deployment.
+## 🔒 Security
 
-## Security notes
-
-- Use unique passwords and never publish real database passwords, setup tokens,
-  or account credentials.
-- Keep `config/local.php` and environment files out of Git.
+- CSRF checks, hashed passwords, role checks, prepared SQL statements, and
+  escaped output.
+- IP/account-scoped login rate limiting.
+- JPG/PNG-only issue uploads limited to 4 MB.
+- HTTPS deployments use secure cookies, HTTPS redirection, HSTS, and security
+  headers.
+- Keep database credentials, setup tokens, and `config/local.php` private.
 - Do not use real national ID numbers or other sensitive personal information
-  on a public demo site.
-- The setup token is intended only for first-Admin creation; remove it from the
-  server configuration after setup.
+  on a public demo.
 
-## License
+## 📄 License
 
-This project is released under the MIT License. See [LICENSE](./LICENSE).
+CityFix is released under the MIT License. See [LICENSE](LICENSE).
