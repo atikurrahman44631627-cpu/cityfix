@@ -158,9 +158,9 @@ cityfix/
 
 5. Generate a private 64-character Admin setup token:
 
-```powershell
-php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
-```
+   ```powershell
+   C:\xampp\php\php.exe -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
+   ```
 
    Put the generated value in the `admin_setup_token` entry in
    `config\local.php`. Keep it private.
@@ -180,15 +180,17 @@ Apache. PHP must be able to write to `public\uploads`.
 
 ### Alternative: PHP's local development server
 
-If PHP is on your `PATH` and MySQL is running, you can run the app from the
-project root without copying it into `htdocs`:
+If MySQL is running, you can run the app from the project root without copying
+it into `htdocs`:
 
 ```powershell
-php -S 127.0.0.1:8000
+C:\xampp\php\php.exe -S 127.0.0.1:8000
 ```
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The built-in PHP server
 is for local development only; it does not read Apache `.htaccess` rules.
+If PHP is on your `PATH`, you can use `php -S 127.0.0.1:8000` instead. Keep
+the terminal open while using the app, and press `Ctrl+C` to stop the server.
 
 ### Optional sample data
 
@@ -196,12 +198,15 @@ After the Admin has been created and you have registered a Citizen account,
 run this command from the project root:
 
 ```powershell
-php scripts/seed.php
+C:\xampp\php\php.exe scripts\seed.php
 ```
 
 It creates sample reports and, when an Admin or Authority exists, a sample
 announcement. It does not create accounts or assign roles. Do not run the
 seeder against a production database.
+
+If PHP is on your `PATH`, you can use `php` instead of
+`C:\xampp\php\php.exe`.
 
 ## 🌐 Live App and Source
 
